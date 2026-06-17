@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Snehitha Women's PG – Manager</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --pink:#B4117A;--pink-light:#FBEAF0;--pink-dark:#8a0d5d;
+  --green:#1D9E75;--green-light:#E1F5EE;
+  --amber:#BA7517;--amber-light:#FAEEDA;
+  --red:#A32D2D;--red-light:#FCEBEB;
+  --blue:#185FA5;--blue-light:#EAF1FB;
+  --border:#e0ddd8;--bg:#f7f5f2;--surface:#fff;--surface2:#f2efeb;
+  --text:#1a1a18;--text2:#6b6963;--text3:#a09d97;
+  --radius:10px;--radius-sm:6px;
+}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+/* HEADER */
+.header{background:var(--surface);border-bottom:1px solid var(--border);padding:12px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.logo{font-size:19px;font-weight:700;letter-spacing:-.3px}.logo span{color:var(--pink)}
+.header-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+select.branch-select{font-size:13px;padding:6px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--bg);color:var(--text);font-weight:500;cursor:pointer}
+/* NAV */
+.nav{background:var(--surface);border-bottom:1px solid var(--border);padding:0 20px;display:flex;gap:0;overflow-x:auto}
+.nav-btn{font-size:13px;padding:11px 15px;border:none;background:none;color:var(--text2);cursor:pointer;border-bottom:3px solid transparent;font-weight:500;white-space:nowrap;transition:color .15s}
+.nav-btn:hover{color:var(--text)}.nav-btn.active{color:var(--pink);border-bottom-color:var(--pink)}
+.nav-btn i{margin-right:5px}
+/* CONTENT */
+.content{padding:20px;max-width:1200px;margin:0 auto}
+/* STATS */
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:22px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.stat-icon{font-size:18px;margin-bottom:8px}
+.stat-label{font-size:11px;color:var(--text2);margin-bottom:3px}
+.stat-val{font-size:21px;font-weight:700}
+.stat-val.pink{color:var(--pink)}.stat-val.green{color:var(--green)}.stat-val.amber{color:var(--amber)}.stat-val.red{color:var(--red)}.stat-val.blue{color:var(--blue)}
+/* BUTTONS */
+.btn-primary{background:var(--pink);color:#fff;border:none;padding:8px 16px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:background .15s}
+.btn-primary:hover{background:var(--pink-dark)}
+.btn-green{background:var(--green);color:#fff;border:none;padding:8px 14px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.btn-blue{background:var(--blue);color:#fff;border:none;padding:8px 14px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.btn-red{background:var(--red);color:#fff;border:none;padding:8px 14px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.btn-sm{padding:5px 11px;font-size:12px;border-radius:var(--radius-sm);border:1px solid var(--border);background:var(--surface);color:var(--text2);cursor:pointer;font-weight:500}
+.btn-sm:hover{background:var(--bg)}.btn-sm.danger{color:var(--red);border-color:#f09595}.btn-sm.success{color:var(--green);border-color:#5dcaa5}.btn-sm.info{color:var(--blue);border-color:#85b7eb}
+/* SECTION */
+.section-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;flex-wrap:wrap;gap:8px}
+.section-title{font-size:15px;font-weight:600}
+/* SEARCH */
+.search-bar{width:100%;padding:9px 13px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;background:var(--surface);color:var(--text);margin-bottom:13px;outline:none}
+.search-bar:focus{border-color:var(--pink)}
+/* TABLE */
+.table-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+th{text-align:left;padding:10px 14px;background:var(--surface2);color:var(--text2);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.04em;border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle}
+tr:last-child td{border-bottom:none}tr:hover td{background:#fdf9f7}
+.overdue-row td{background:#fff5f5!important}
+/* BADGES */
+.badge{display:inline-block;padding:3px 9px;border-radius:99px;font-size:11px;font-weight:600;white-space:nowrap}
+.badge.paid{background:var(--green-light);color:#0F6E56}.badge.unpaid{background:var(--red-light);color:var(--red)}
+.badge.partial{background:var(--amber-light);color:var(--amber)}.badge.occupied{background:var(--pink-light);color:var(--pink-dark)}
+.badge.vacant{background:var(--green-light);color:var(--green)}.badge.active{background:var(--green-light);color:#0F6E56}
+/* AVATAR */
+.avatar{width:31px;height:31px;border-radius:50%;background:var(--pink-light);color:var(--pink-dark);display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.name-cell{display:flex;align-items:center;gap:9px}
+/* ROOMS */
+.room-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:13px}
+.room-card{background:var(--surface);border:1.5px solid var(--border);border-radius:var(--radius);padding:15px;text-align:center;cursor:pointer;transition:border-color .15s,transform .1s}
+.room-card:hover{border-color:var(--pink);transform:translateY(-1px)}.room-card.vacant-card{border-color:#5dcaa5}
+.room-number{font-size:21px;font-weight:700}.room-type{font-size:12px;color:var(--text2);margin:3px 0 6px}
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);display:flex;align-items:flex-start;justify-content:center;padding:60px 12px 40px;z-index:200;overflow-y:auto}
+.modal{background:var(--surface);border-radius:var(--radius);padding:24px;width:100%;max-width:520px;border:1px solid var(--border);box-shadow:0 8px 32px rgba(0,0,0,.15)}
+.modal-title{font-size:17px;font-weight:700;margin-bottom:18px}
+.form-row{margin-bottom:13px}
+.form-label{font-size:11px;color:var(--text2);margin-bottom:4px;display:block;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.form-input{width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:14px;background:var(--bg);color:var(--text);outline:none;transition:border-color .15s}
+.form-input:focus{border-color:var(--pink);background:var(--surface)}
+.form-row-2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.modal-footer{display:flex;gap:9px;justify-content:flex-end;margin-top:20px;padding-top:15px;border-top:1px solid var(--border)}
+/* TABS */
+.tab-content{display:none}.tab-content.active{display:block}
+/* EMPTY */
+.empty-state{text-align:center;padding:38px 16px;color:var(--text3);font-size:14px}
+.empty-state i{font-size:34px;display:block;margin-bottom:9px}
+/* TOAST */
+.toast{position:fixed;bottom:26px;right:26px;background:#1a1a18;color:#fff;padding:11px 18px;border-radius:var(--radius-sm);font-size:13px;font-weight:500;z-index:999;opacity:0;transform:translateY(10px);transition:all .25s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+/* EXPENSE CARDS */
+.expense-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:13px 16px;display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.expense-name{font-size:14px;font-weight:500}.expense-meta{font-size:12px;color:var(--text2);margin-top:2px}
+.expense-amount{font-size:16px;font-weight:700;color:var(--red);margin-right:11px}
+/* PROFIT BANNER */
+.profit-banner{border-radius:var(--radius);padding:18px 22px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.profit-banner.pos{background:linear-gradient(135deg,#E1F5EE,#c8eed8);border:1px solid #5dcaa5}
+.profit-banner.neg{background:linear-gradient(135deg,#FCEBEB,#f5d0d0);border:1px solid #f09595}
+.profit-big{font-size:28px;font-weight:800}
+/* SUMMARY BOXES */
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:14px;margin-bottom:16px}
+.summary-box{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px}
+.summary-box h3{font-size:12px;font-weight:700;color:var(--text2);margin-bottom:13px;text-transform:uppercase;letter-spacing:.05em}
+.sum-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px}
+.sum-row:last-child{border-bottom:none}.sum-row.total{font-weight:700;font-size:14px}
+/* GRAPH */
+.graph-wrap{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px}
+.graph-wrap h3{font-size:13px;font-weight:700;color:var(--text2);margin-bottom:16px;text-transform:uppercase;letter-spacing:.05em}
+canvas#profitChart{width:100%!important;max-height:300px}
+/* MONTH FILTER */
+.mfilter{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:15px}
+.mfilter label{font-size:13px;color:var(--text2);font-weight:600}
+.mfilter select{padding:7px 11px;border:1px solid var(--border);border-radius:var(--radius-sm);font-size:13px;background:var(--surface);color:var(--text);outline:none;cursor:pointer}
+/* EB SPLIT ROW */
+.eb-split{display:grid;grid-template-columns:1fr 1fr;gap:10px;background:var(--blue-light);border-radius:var(--radius-sm);padding:10px;margin-top:6px}
+.eb-split-label{font-size:11px;font-weight:700;color:var(--blue);margin-bottom:4px;text-transform:uppercase}
+@media print{.no-print{display:none!important}}
+</style>
+</head>
+<body>
+
+<div class="header no-print">
+  <div class="logo"><span>Snehitha</span> Women's PG</div>
+  <div class="header-right">
+    <select class="branch-select" id="branchSelect" onchange="switchBranch()">
+      <option value="1">Branch 1 – Jaikrishna Ramapuram</option>
+      <option value="2">Branch 2 – Jaikrishna Mugalivakkam</option>
+      <option value="3">Branch 3 – Snehitha Small House</option>
+    </select>
+    <button class="btn-blue" onclick="exportPDF()" style="font-size:12px;padding:6px 12px"><i class="ti ti-file-type-pdf"></i>PDF Backup</button>
+    <button class="btn-green" onclick="exportExcel()" style="font-size:12px;padding:6px 12px"><i class="ti ti-file-spreadsheet"></i>Excel</button>
+  </div>
+</div>
+
+<div class="nav no-print">
+  <button class="nav-btn active" onclick="switchTab('dashboard',this)"><i class="ti ti-layout-dashboard"></i>Dashboard</button>
+  <button class="nav-btn" onclick="switchTab('members',this)"><i class="ti ti-users"></i>Members</button>
+  <button class="nav-btn" onclick="switchTab('rooms',this)"><i class="ti ti-door"></i>Rooms</button>
+  <button class="nav-btn" onclick="switchTab('payments',this)"><i class="ti ti-receipt"></i>Payments</button>
+  <button class="nav-btn" onclick="switchTab('expenses',this)"><i class="ti ti-cash"></i>Expenses</button>
+  <button class="nav-btn" onclick="switchTab('summary',this)"><i class="ti ti-chart-bar"></i>Summary & Profit</button>
+</div>
+
+<div class="content">
+
+  <!-- DASHBOARD -->
+  <div class="tab-content active" id="tab-dashboard">
+    <div class="stats-grid" id="statsGrid"></div>
+    <div class="section-header"><div class="section-title">Pending / Partial Payments</div></div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Member</th><th>Room</th><th>Month</th><th>Rent Due</th><th>EB Due</th><th>Total Due</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="pendingTable"></tbody>
+    </table></div>
+  </div>
+
+  <!-- MEMBERS -->
+  <div class="tab-content" id="tab-members">
+    <div class="section-header">
+      <div class="section-title">All Members</div>
+      <button class="btn-primary" onclick="openAddMember()"><i class="ti ti-plus"></i>Add Member</button>
+    </div>
+    <input class="search-bar" id="memberSearch" type="text" placeholder="Search by name, phone or room…" oninput="filterMembers(this.value)"/>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Name</th><th>Phone</th><th>Room</th><th>Move-in</th><th>Rent/Mo</th><th>EB/Mo</th><th>Total/Mo</th><th>Status</th><th>Actions</th></tr></thead>
+      <tbody id="membersTable"></tbody>
+    </table></div>
+  </div>
+
+  <!-- ROOMS -->
+  <div class="tab-content" id="tab-rooms">
+    <div class="section-header">
+      <div class="section-title">Room Overview</div>
+      <button class="btn-primary" onclick="openAddRoom()"><i class="ti ti-plus"></i>Add Room</button>
+    </div>
+    <div class="room-grid" id="roomGrid"></div>
+  </div>
+
+  <!-- PAYMENTS -->
+  <div class="tab-content" id="tab-payments">
+    <div class="section-header">
+      <div class="section-title">Payment Records</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn-primary" onclick="openAddPayment()"><i class="ti ti-plus"></i>Record Payment</button>
+        <button class="btn-sm info" onclick="openGenerateDues()"><i class="ti ti-refresh"></i>Generate Monthly Dues</button>
+      </div>
+    </div>
+    <input class="search-bar" id="paySearch" type="text" placeholder="Search by name or month…" oninput="filterPayments(this.value)"/>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Member</th><th>Room</th><th>Month</th><th>Rent Due</th><th>Rent Paid</th><th>EB Due</th><th>EB Paid</th><th>Total Paid</th><th>Balance</th><th>Paid On</th><th>Mode</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody id="paymentsTable"></tbody>
+    </table></div>
+  </div>
+
+  <!-- EXPENSES -->
+  <div class="tab-content" id="tab-expenses">
+    <div class="section-header">
+      <div class="section-title">Monthly Expenses</div>
+      <button class="btn-primary" onclick="openAddExpense()"><i class="ti ti-plus"></i>Add Expense</button>
+    </div>
+    <div class="mfilter">
+      <label>Filter Month:</label>
+      <select id="expMonthFilter" onchange="renderExpenses(getData())"><option value="">All Months</option></select>
+    </div>
+    <div id="expenseList"></div>
+    <div id="expenseTotalBox"></div>
+  </div>
+
+  <!-- SUMMARY & PROFIT -->
+  <div class="tab-content" id="tab-summary">
+    <div class="section-header">
+      <div class="section-title">Summary & Profit Report</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button class="btn-red" onclick="exportMonthPDF()"><i class="ti ti-file-type-pdf"></i>PDF Report</button>
+        <button class="btn-green" onclick="exportSummaryExcel()"><i class="ti ti-file-spreadsheet"></i>Excel Report</button>
+        <button class="btn-blue" onclick="window.print()"><i class="ti ti-printer"></i>Print</button>
+      </div>
+    </div>
+    <div class="mfilter">
+      <label>Select Month:</label>
+      <select id="summaryMonth" onchange="renderSummary()"><option value="">Select month…</option></select>
+    </div>
+    <div id="summaryContent"></div>
+    <!-- PROFIT GRAPH -->
+    <div class="graph-wrap" style="margin-top:20px">
+      <h3>📈 Monthly Profit Graph (Last 6 Months)</h3>
+      <canvas id="profitChart"></canvas>
+    </div>
+  </div>
+
+</div>
+
+<div id="modalContainer"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ── CORE ──────────────────────────────────────────────────────────────────────
+const BRANCH_NAMES={1:'Jaikrishna Ramapuram',2:'Jaikrishna Mugalivakkam',3:'Snehitha Small House'};
+let currentBranch='1';
+const SKEY=()=>'snehitha_pg_branch_'+currentBranch;
+
+function defData(){return{rooms:[],members:[],payments:[],expenses:[]};}
+function getData(){
+  const raw=localStorage.getItem(SKEY());
+  if(raw){try{const d=JSON.parse(raw);if(!d.expenses)d.expenses=[];return d;}catch(e){}}
+  const d=defData();saveData(d);return d;
+}
+function saveData(d){localStorage.setItem(SKEY(),JSON.stringify(d));}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,6);}
+function curMonth(){const d=new Date();return d.toLocaleString('default',{month:'long'})+' '+d.getFullYear();}
+function initials(n){return n.trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();}
+function rName(data,rid){const r=data.rooms.find(r=>r.id===rid);return r?r.number:'—';}
+function mById(data,id){return data.members.find(m=>m.id===id);}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2600);}
+
+function monOpts(sel){
+  const now=new Date();let h='';
+  for(let i=-1;i<13;i++){
+    const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    const l=d.toLocaleString('default',{month:'long'})+' '+d.getFullYear();
+    h+=`<option ${i===0||l===sel?'selected':''}>${l}</option>`;
+  }
+  return h;
+}
+function allMonths(data){
+  const s=new Set();
+  data.payments.forEach(p=>s.add(p.month));
+  data.expenses.forEach(e=>s.add(e.month));
+  return[...s].sort((a,b)=>new Date('1 '+b)-new Date('1 '+a));
+}
+
+// ── NAV ───────────────────────────────────────────────────────────────────────
+function switchBranch(){
+  currentBranch=document.getElementById('branchSelect').value;
+  ['memberSearch','paySearch'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
+  renderAll();
+}
+function switchTab(tab,btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');btn.classList.add('active');
+  if(tab==='summary'){populateSummaryMonths();renderSummary();renderGraph();}
+  if(tab==='expenses')renderExpenses(getData());
+}
+function closeModal(){document.getElementById('modalContainer').innerHTML='';}
+
+// ── DASHBOARD ─────────────────────────────────────────────────────────────────
+function renderStats(data){
+  const mon=curMonth();
+  const totalCap=data.rooms.reduce((s,r)=>s+r.capacity,0);
+  const occ=data.members.filter(m=>m.active).length;
+  const mp=data.payments.filter(p=>p.month===mon);
+  const rentCol=mp.reduce((s,p)=>s+(p.rentPaid||0),0);
+  const ebCol=mp.reduce((s,p)=>s+(p.ebPaid||0),0);
+  const totalCol=rentCol+ebCol;
+  const exps=data.expenses.filter(e=>e.month===mon).reduce((s,e)=>s+e.amount,0);
+  const profit=totalCol-exps;
+  const totalRentDue=data.members.filter(m=>m.active).reduce((s,m)=>s+m.fee,0);
+  const totalEBDue=mp.reduce((s,p)=>s+(p.ebAmount||0),0);
+  const pending=(totalRentDue+totalEBDue)-totalCol;
+  const unpaid=mp.filter(p=>p.status==='unpaid').length;
+  document.getElementById('statsGrid').innerHTML=`
+    <div class="stat-card"><div class="stat-icon">👩</div><div class="stat-label">Total Members</div><div class="stat-val pink">${occ}</div></div>
+    <div class="stat-card"><div class="stat-icon">🛏️</div><div class="stat-label">Vacant Beds</div><div class="stat-val green">${totalCap-occ}</div></div>
+    <div class="stat-card"><div class="stat-icon">🏠</div><div class="stat-label">Rent Collected</div><div class="stat-val green">₹${rentCol.toLocaleString('en-IN')}</div></div>
+    <div class="stat-card"><div class="stat-icon">⚡</div><div class="stat-label">EB Collected</div><div class="stat-val blue">₹${ebCol.toLocaleString('en-IN')}</div></div>
+    <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-label">Total Collected</div><div class="stat-val green">₹${totalCol.toLocaleString('en-IN')}</div></div>
+    <div class="stat-card"><div class="stat-icon">⏳</div><div class="stat-label">Pending</div><div class="stat-val amber">₹${pending.toLocaleString('en-IN')}</div></div>
+    <div class="stat-card"><div class="stat-icon">🧾</div><div class="stat-label">Expenses</div><div class="stat-val red">₹${exps.toLocaleString('en-IN')}</div></div>
+    <div class="stat-card" style="border-color:${profit>=0?'#5dcaa5':'#f09595'}"><div class="stat-icon">${profit>=0?'📈':'📉'}</div><div class="stat-label">Net Profit</div><div class="stat-val ${profit>=0?'green':'red'}">₹${profit.toLocaleString('en-IN')}</div></div>
+    <div class="stat-card"><div class="stat-icon">🔴</div><div class="stat-label">Unpaid Members</div><div class="stat-val red">${unpaid}</div></div>`;
+}
+
+function renderPending(data){
+  // Show unpaid/partial AND recently-paid rows (paid within last 10 min) for revert option
+  const now=Date.now();
+  const rows=data.payments.filter(p=>{
+    const m=mById(data,p.memberId);if(!m||!m.active)return false;
+    if(p.status!=='paid')return true;
+    if(p.justPaidAt&&(now-p.justPaidAt)<600000)return true; // show for 10 min
+    return false;
+  });
+  const tb=document.getElementById('pendingTable');
+  if(!rows.length){tb.innerHTML='<tr><td colspan="8" class="empty-state"><i class="ti ti-circle-check"></i>All payments collected! 🎉</td></tr>';return;}
+  tb.innerHTML=rows.map(p=>{
+    const m=mById(data,p.memberId);if(!m||!m.active)return'';
+    const isPaid=p.status==='paid';
+    const rBal=isPaid?0:m.fee-(p.rentPaid||0);
+    const eBal=isPaid?0:(p.ebAmount||0)-(p.ebPaid||0);
+    if(isPaid){
+      return`<tr style="background:#f0faf5!important">
+        <td><div class="name-cell"><div class="avatar" style="background:#E1F5EE;color:#0F6E56">${initials(m.name)}</div><div><div style="font-weight:500">${m.name}</div><div style="font-size:11px;color:var(--green)">✓ Just marked as paid</div></div></div></td>
+        <td>${rName(data,m.roomId)}</td><td>${p.month}</td>
+        <td style="color:var(--green);font-weight:600">₹0</td>
+        <td style="color:var(--green);font-weight:600">₹0</td>
+        <td style="color:var(--green);font-weight:700">₹0</td>
+        <td><span class="badge paid">paid</span></td>
+        <td><button class="btn-sm danger" onclick="revertPaid('${p.id}')" style="font-size:12px"><i class="ti ti-arrow-back-up"></i> Revert</button></td>
+      </tr>`;
+    }
+    return`<tr class="${p.status==='unpaid'?'overdue-row':''}">
+      <td><div class="name-cell"><div class="avatar">${initials(m.name)}</div>${m.name}</div></td>
+      <td>${rName(data,m.roomId)}</td><td>${p.month}</td>
+      <td style="color:var(--red);font-weight:600">₹${rBal.toLocaleString('en-IN')}</td>
+      <td style="color:var(--blue);font-weight:600">₹${eBal.toLocaleString('en-IN')}</td>
+      <td style="color:var(--red);font-weight:700">₹${(rBal+eBal).toLocaleString('en-IN')}</td>
+      <td><span class="badge ${p.status}">${p.status}</span></td>
+      <td style="display:flex;gap:5px;flex-wrap:wrap">
+        <button class="btn-sm success" onclick="markFullPaid('${p.id}')">✓ Full</button>
+        <button class="btn-sm info" onclick="openPartial('${p.id}')">Partial</button>
+      </td></tr>`;
+  }).join('');
+}
+
+function markFullPaid(pid){
+  const data=getData();const p=data.payments.find(p=>p.id===pid);
+  if(p){
+    const m=mById(data,p.memberId);
+    // Save previous state for revert
+    p._prev={rentPaid:p.rentPaid||0,ebPaid:p.ebPaid||0,amount:p.amount||0,paidOn:p.paidOn||'',status:p.status};
+    p.rentPaid=m?m.fee:0;p.ebPaid=p.ebAmount||0;
+    p.amount=(p.rentPaid||0)+(p.ebPaid||0);
+    p.paidOn=new Date().toLocaleDateString('en-IN');
+    p.status='paid';p.justPaidAt=Date.now();
+  }
+  saveData(data);renderAll();toast('Marked as fully paid — click Revert to undo ✓');
+}
+
+function revertPaid(pid){
+  const data=getData();const p=data.payments.find(p=>p.id===pid);
+  if(p&&p._prev){
+    Object.assign(p,p._prev);
+    delete p._prev;delete p.justPaidAt;
+    saveData(data);renderAll();toast('Payment reverted successfully');
+  }
+}
+
+function openPartial(pid){
+  const data=getData();const p=data.payments.find(p=>p.id===pid);const m=mById(data,p.memberId);
+  document.getElementById('modalContainer').innerHTML=`<div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div class="modal-title">Record Payment — ${m.name}</div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:14px">Month: <b>${p.month}</b></p>
+      <div class="form-row-2">
+        <div class="form-row"><label class="form-label">Rent Due ₹${m.fee.toLocaleString('en-IN')}</label>
+          <input class="form-input" type="number" id="prp" placeholder="Rent received" value="${p.rentPaid||''}"/></div>
+        <div class="form-row"><label class="form-label">EB Due ₹${(p.ebAmount||0).toLocaleString('en-IN')}</label>
+          <input class="form-input" type="number" id="pep" placeholder="EB received" value="${p.ebPaid||''}"/></div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-row"><label class="form-label">Date</label>
+          <input class="form-input" type="date" id="ppd" value="${new Date().toISOString().slice(0,10)}"/></div>
+        <div class="form-row"><label class="form-label">Mode</label>
+          <select class="form-input" id="ppm"><option>Cash</option><option>UPI / GPay / PhonePe</option><option>Bank Transfer</option><option>Cheque</option></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-sm" onclick="closeModal()">Cancel</button>
+        <button class="btn-primary" onclick="savePartial('${pid}')">Save</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function savePartial(pid){
+  const rp=parseInt(document.getElementById('prp').value)||0;
+  const ep=parseInt(document.getElementById('pep').value)||0;
+  const dt=document.getElementById('ppd').value;const mode=document.getElementById('ppm').value;
+  const data=getData();const p=data.payments.find(p=>p.id===pid);const m=mById(data,p.memberId);
+  p.rentPaid=rp;p.ebPaid=ep;p.amount=rp+ep;
+  p.paidOn=dt?new Date(dt).toLocaleDateString('en-IN'):new Date().toLocaleDateString('en-IN');p.mode=mode;
+  const tDue=(m?m.fee:0)+(p.ebAmount||0);
+  p.status=(rp+ep)>=tDue?'paid':((rp+ep)>0?'partial':'unpaid');
+  saveData(data);closeModal();renderAll();toast('Payment updated');
+}
+
+// ── MEMBERS ───────────────────────────────────────────────────────────────────
+function renderMembers(data,filter){
+  filter=(filter||'').toLowerCase();
+  const list=data.members.filter(m=>m.active&&(!filter||m.name.toLowerCase().includes(filter)||m.phone.includes(filter)||rName(data,m.roomId).includes(filter)));
+  const tb=document.getElementById('membersTable');
+  if(!list.length){tb.innerHTML='<tr><td colspan="9" class="empty-state"><i class="ti ti-users"></i>No members found.</td></tr>';return;}
+  tb.innerHTML=list.map(m=>`<tr>
+    <td><div class="name-cell"><div class="avatar">${initials(m.name)}</div><div><div style="font-weight:500">${m.name}</div><div style="font-size:11px;color:var(--text2)">${m.notes||''}</div></div></div></td>
+    <td>${m.phone}</td><td><b>Room ${rName(data,m.roomId)}</b></td><td>${m.moveIn}</td>
+    <td>₹${m.fee.toLocaleString('en-IN')}</td>
+    <td style="color:var(--blue)">₹${(m.ebFee||0).toLocaleString('en-IN')}</td>
+    <td style="font-weight:700">₹${(m.fee+(m.ebFee||0)).toLocaleString('en-IN')}</td>
+    <td><span class="badge active">Active</span></td>
+    <td style="display:flex;gap:5px">
+      <button class="btn-sm info" onclick="openEditMember('${m.id}')"><i class="ti ti-edit"></i></button>
+      <button class="btn-sm danger" onclick="removeMember('${m.id}')">Remove</button>
+    </td></tr>`).join('');
+}
+function filterMembers(val){renderMembers(getData(),val);}
+
+function openAddMember(){
+  const data=getData();
+  document.getElementById('modalContainer').innerHTML=`<div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div class="modal-title">Add New Member</div>
+      <div class="form-row"><label class="form-label">Full Name *</label><input class="form-input" id="mN" placeholder="e.g. Priya Sharma"/></div>
+      <div class="form-row"><label class="form-label">Phone Number *</label><input class="form-input" id="mP" type="tel" maxlength="10" placeholder="10-digit mobile"/></div>
+      <div class="form-row"><label class="form-label">Room *</label>
+        <select class="form-input" id="mR" onchange="aFee(this)">
+          <option value="">Select room</option>
+          ${data.rooms.map(r=>{const oc=data.members.filter(m=>m.active&&m.roomId===r.id).length;const av=r.capacity-oc;return`<option value="${r.id}" data-fee="${r.fee}" ${av<=0?'disabled':''}>Room ${r.number} (${r.type}) — ${av} free — ₹${r.fee}</option>`;}).join('')}
+        </select>
+      </div>
+      <div class="form-row-2">
+        <div class="form-row"><label class="form-label">Monthly Rent (₹) *</label><input class="form-input" type="number" id="mF" placeholder="Auto-filled"/></div>
+        <div class="form-row"><label class="form-label">Fixed EB (₹/mo)</label><input class="form-input" type="number" id="mEB" placeholder="e.g. 500"/></div>
+      </div>
+      <div class="form-row"><label class="form-label">Move-in Date *</label><input class="form-input" type="date" id="mD" value="${new Date().toISOString().slice(0,10)}"/></div>
+      <div class="form-row"><label class="form-label">Notes</label><input class="form-input" id="mNt" placeholder="Optional…"/></div>
+      <div class="modal-footer">
+        <button class="btn-sm" onclick="closeModal()">Cancel</button>
+        <button class="btn-primary" onclick="saveMember()">Add Member</button>
+      </div>
+    </div>
+  </div>`;
+}
+function aFee(sel){const o=sel.options[sel.selectedIndex];if(o.dataset.fee)document.getElementById('mF').value=o.dataset.fee;}
+
+function saveMember(){
+  const name=document.getElementById('mN').value.trim();
+  const phone=document.getElementById('mP').value.trim();
+  const roomId=document.getElementById('mR').value;
+  const moveIn=document.getElementById('mD').value;
+  const fee=parseInt(document.getElementById('mF').value);
+  const ebFee=parseInt(document.getElementById('mEB').value)||0;
+  const notes=document.getElementById('mNt').value.trim();
+  if(!name||!phone||!roomId||!moveIn||!fee){alert('Fill all required fields.');return;}
+  if(phone.length!==10){alert('Phone must be 10 digits.');return;}
+  const data=getData();
+  const nm={id:uid(),name,phone,roomId,moveIn:new Date(moveIn).toLocaleDateString('en-IN'),fee,ebFee,notes,active:true};
+  data.members.push(nm);
+  data.payments.push({id:uid(),memberId:nm.id,month:curMonth(),rentPaid:0,ebAmount:ebFee,ebPaid:0,amount:0,paidOn:'',status:'unpaid'});
+  saveData(data);closeModal();renderAll();toast(`${name} added!`);
+}
+
+function openEditMember(id){
+  const data=getData();const m=data.members.find(m=>m.id===id);
+  document.getElementById('modalContainer').innerHTML=`<div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div class="modal-title">Edit Member</div>
+      <div class="form-row"><label class="form-label">Full Name</label><input class="form-input" id="eN" value="${m.name}"/></div>
+      <div class="form-row"><label class="form-label">Phone</label><input class="form-input" id="eP" value="${m.phone}" maxlength="10"/></div>
+      <div class="form-row-2">
+        <div class="form-row"><label class="form-label">Monthly Rent (₹)</label><input class="form-input" type="number" id="eF" value="${m.fee}"/></div>
+        <div class="form-row"><label class="form-label">Fixed EB (₹)</label><input class="form-input" type="number" id="eEB" value="${m.ebFee||0}"/></div>
+      </div>
+      <div class="form-row"><label class="form-label">Notes</label><input class="form-input" id="eNt" value="${m.notes||''}"/></div>
+      <div class="modal-footer">
+        <button class="btn-sm" onclick="closeModal()">Cancel</button>
+        <button class="btn-primary" onclick="updateMember('${id}')">Save</button>
+      </div>
+    </div>
+  </div>`;
+}
+function updateMember(id){
+  const name=document.getElementById('eN').value.trim();const phone=document.getElementById('eP').value.trim();
+  const fee=parseInt(document.getElementById('eF').value);const ebFee=parseInt(document.getElementById('eEB').value)||0;
+  const notes=document.getElementById('eNt').value.trim();
+  if(!name||!phone||!fee){alert('Fill all fields.');return;}
+  const data=getData();const m=data.members.find(m=>m.id===id);
+  Object.assign(m,{name,phone,fee,ebFee,notes});
+  saveData(data);closeModal();renderAll();toast('Member updated');
+}
+function removeMember(id){
+  const data=getData();const m=data.members.find(m=>m.id===id);
+  if(!confirm(`Remove ${m.name}? Their pending payment records will also be cleared from the dashboard.`))return;
+  m.active=false;
+  data.payments=data.payments.filter(p=>!(p.memberId===id&&p.status!=='paid'));
+  saveData(data);renderAll();toast(`${m.name} removed`);
+}
+
+// ── ROOMS ──────────────────────────────────────────────────────────────────────
+function renderRooms(data){
+  document.getElementById('roomGrid').innerHTML=data.rooms.map(r=>{
+    const oc=data.members.filter(m=>m.active&&m.roomId===r.id).length;const v=oc<r.capacity;
+    return`<div class="room-card ${v?'vacant-card':''}" onclick="showRoom('${r.id}')">
+      <div class="room-number">🚪 ${r.number}</div><div class="room-type">${r.type}</div>
+      <div style="margin:7px 0"><span class="badge ${v?'vacant':'occupied'}">${oc}/${r.capacity}</span></div>
+      <div style="font-size:12px;color:var(--text2)">₹${r.fee.toLocaleString('en-IN')}/mo</div>
+    </div>`;
+  }).join('');
+}
+function showRoom(rid){
+  const data=getData();const room=data.rooms.find(r=>r.id===rid);
+  const oc=data.members.filter(m=>m.active&&m.roomId===rid);
+  document.getElementById('modalContainer').innerHTML=`<div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div class="modal-title">Room ${room.number} — ${room.type}</div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:13px">Capacity: ${room.capacity} | ₹${room.fee.toLocaleString('en-IN')}/mo</p>
+      <div style="font-size:13px;font-weight:600;margin-bottom:9px">Occupants (${oc.length}/${room.capacity})</div>
+      ${oc.length?oc.map(m=>`<div style="display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--border)">
+        <div class="avatar">${initials(m.name)}</div>
+        <div><div style="font-weight:500">${m.name}</div><div style="font-size:12px;color:var(--text2)">${m.phone} · ${m.moveIn}</div></div>
+      </div>`).join(''):'<div style="color:var(--text3);font-size:13px;padding:10px 0">Vacant.</div>'}
+      <div class="modal-footer">
+        <button class="btn-sm danger" onclick="delRoom('${rid}')">Delete</button>
+        <button class="btn-primary" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>`;
+}
+function delRoom(rid){
+  const data=getData();
+  if(data.members.some(m=>m.active&&m.roomId===rid)){alert('Remove members first.');return;}
+  if(!confirm('Delete room?'))return;
+  data.rooms=data.rooms.filter(r=>r.id!==rid);saveData(data);closeModal();renderAll();toast('Room deleted');
+}
+function openAddRoom(){
+  document.getElementById('modalContainer').innerHTML=`<div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div class="modal-title">Add New Room</div>
+      <div class="form-row-2">
+        <div class="form-row"><label class="form-label">Room No. *</label><input class="form-input" id="rN" placeholder="e.g. 301"/></div>
+        <div class="form-row"><label class="form-label">Type *</label>
+          <select class="form-input" id="rT"><option>Single</option><option>Double</option><option>Triple</option><option>Dormitory</option></select>
+        </div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-row"><label class="form-label">No. of Beds *</label><input class="form-input" type="number" id="rC" value="1" min="1" max="10"/></div>
+        <div class="form-row"><label class="form-label">Fee per Person (₹) *</label><input class="form-input" type="number" id="rF" placeholder="e.g. 6000"/></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-sm" onclick="closeModal()">Cancel</button>
+        <button class="btn-primary" onclick="saveRoom()">Add Room</button>
+      </div>
+    </div>
+  </div>`;
+}
+function saveRoom(){
+  const number=document.getElementById('rN').value.trim();const type=document.getElementById('rT').value;
+  const capacity=parseInt(document.getElementById('rC').value);const fee=parseInt(document.getElementById('rF').value);
+  if(!number||!capacity||!fee){alert('Fill all fields.');return;}
+  const data=getData();
+  if(data.rooms.find(r=>r.number===number)){alert('Room exists.');return;}
+  data.rooms.push({id:uid(),number,type,capacity,fee});
+  saveData(data);closeModal();renderAll();toast(`Room ${number} added`);
+}
+
+// ── PAYMENTS ──────────────────────────────────────────────────────────────────
+function renderPayments(data,filter){
+  filter=(filter||'').toLowerCase();
+  const list=data.payments.filter(p=>{
+    if(!filter)return true;const m=mById(data,p.memberId);
+    return m&&(m.name.toLowerCase().includes(filter)||p.month.toLowerCase().includes(filter));
+  }).sort((a,b)=>{const o={unpaid:0,partial:1,paid:2};return(o[a.status]||0)-(o[b.status]||0);});
+  const tb=document.getElementById('paymentsTable');
+  if(!list.length){tb.innerHTML='<tr><td colspan="13" class="empty-state"><i class="ti ti-receipt"></i>No records. Use Generate Monthly Dues.</td></tr>';return;}
+  tb.innerHTML=list.map(p=>{
+    const m=mById(data,p.memberId);if(!m||!m.active)return'';
+    const tPaid=(p.rentPaid||0)+(p.ebPaid||0);
+    const tDue=m.fee+(p.ebAmount||0);const bal=tDue-tPaid;
+    return`<tr class="${p.status==='unpaid'?'overdue-row':''}">
+      <td><div class="name-cell"><div class="avatar">${initials(m.name)}</div>${m.name}</div></td>
+      <td>Room ${rName(data,m.roomId)}</td><td>${p.month}</td>
+      <td>₹${m.fee.toLocaleString('en-IN')}</td>
+      <td style="color:var(--green)">₹${(p.rentPaid||0).toLocaleString('en-IN')}</td>
+      <td style="color:var(--blue)">₹${(p.ebAmount||0).toLocaleString('en-IN')}</td>
+      <td style="color:var(--blue)">₹${(p.ebPaid||0).toLocaleString('en-IN')}</td>
+      <td style="font-weight:700;color:var(--green)">₹${tPaid.toLocaleString('en-IN')}</td>
+      <td style="font-weight:700;color:${bal>0?'var(--red)':'var(--green)'}">₹${bal.toLocaleString('en-IN')}</td>
+      <td>${p.paidOn||'—'}</td><td>${p.mode||'—'}</td>
+      <td><span class="badge ${p.status}">${p.status}</span></td>
+      <td>${p.status!=='paid'?`<button class="btn-sm success" onclick="markFullPaid('${p.id}')">✓ Paid</button>`:'—'}</td>
+    </tr>`;
+  }).join('');
+}
+function filterPayments(val){renderPayments(getData(),val);}
+
+function openAddPayment(){
+  const data=getData();
+  document.getElementById('modalContainer').innerHTML=`<div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div class="modal-title">Record Payment</div>
+      <div class="form-row"><label class="form-label">Member *</label>
+        <select class="form-input" id="pM" onchange="aEB(this)">
+          <option value="">Select member</option>
+          ${data.members.filter(m=>m.active).map(m=>`<option value="${m.id}" data-rent="${m.fee}" data-eb="${m.ebFee||0}">${m.name} — Room ${rName(data,m.roomId)}</option>`).join('')}
+        </select>
+      </div>
+      <div class="form-row"><label class="form-label">Month *</label><select class="form-input" id="pMo">${monOpts()}</select></div>
+      <div style="background:var(--blue-light);border-radius:var(--radius-sm);padding:12px;margin-bottom:13px">
+        <div style="font-size:11px;font-weight:700;color:var(--blue);margin-bottom:10px;text-transform:uppercase">Rent & EB Breakdown</div>
+        <div class="form-row-2">
+          <div class="form-row" style="margin:0"><label class="form-label">Rent Received (₹)</label><input class="form-input" type="number" id="pR" placeholder="e.g. 5500"/></div>
+          <div class="form-row" style="margin:0"><label class="form-label">EB Bill Amount (₹)</label><input class="form-input" type="number" id="pEA" placeholder="This month's EB"/></div>
+        </div>
+        <div class="form-row" style="margin:10px 0 0"><label class="form-label">EB Amount Received (₹)</label><input class="form-input" type="number" id="pER" placeholder="EB paid by member"/></div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-row"><label class="form-label">Payment Date *</label><input class="form-input" type="date" id="pD" value="${new Date().toISOString().slice(0,10)}"/></div>
+        <div class="form-row"><label class="form-label">Mode</label>
+          <select class="form-input" id="pMd"><option>Cash</option><option>UPI / GPay / PhonePe</option><option>Bank Transfer</option><option>Cheque</option></select>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-sm" onclick="closeModal()">Cancel</button>
+        <button class="btn-primary" onclick="savePayment()">Save Payment</button>
+      </div>
+    </div>
+  </div>`;
+}
+function aEB(sel){const o=sel.options[sel.selectedIndex];if(o.dataset.eb)document.getElementById('pEA').value=o.dataset.eb;}
+
+function savePayment(){
+  const memberId=document.getElementById('pM').value;const month=document.getElementById('pMo').value;
+  const rentPaid=parseInt(document.getElementById('pR').value)||0;
+  const ebAmount=parseInt(document.getElementById('pEA').value)||0;
+  const ebPaid=parseInt(document.getElementById('pER').value)||0;
+  const paidOn=document.getElementById('pD').value;const mode=document.getElementById('pMd').value;
+  if(!memberId||!paidOn){alert('Fill required fields.');return;}
+  const data=getData();const m=mById(data,memberId);
+  const tDue=m.fee+ebAmount;const tPaid=rentPaid+ebPaid;
+  const status=tPaid>=tDue?'paid':(tPaid>0?'partial':'unpaid');
+  const pDate=new Date(paidOn).toLocaleDateString('en-IN');
+  const rec={rentPaid,ebAmount,ebPaid,amount:tPaid,paidOn:pDate,status,mode};
+  const ex=data.payments.find(p=>p.memberId===memberId&&p.month===month);
+  if(ex)Object.assign(ex,rec);else data.payments.push({id:uid(),memberId,month,...rec});
+  saveData(data);closeModal();renderAll();toast(`₹${tPaid.toLocaleString('en-IN')} recorded for ${m.name}`);
+}
+
+function openGenerateDues(){
+  const now=new Date();const months=[];
+  for(let i=0;i<3;i++){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push(d.toLocaleString('default',{month:'long'})+' '+d.getFullYear());}
+  document.getElementById('modalContainer').innerHTML=`<div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div class="modal-title">Generate Monthly Dues</div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:14px">Creates unpaid records for all active members. Skips existing ones.</p>
+      <div class="form-row"><label class="form-label">Month</label>
+        <select class="form-input" id="gM">${months.map((m,i)=>`<option ${i===0?'selected':''}>${m}</option>`).join('')}</select>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-sm" onclick="closeModal()">Cancel</button>
+        <button class="btn-primary" onclick="genDues()">Generate</button>
+      </div>
+    </div>
+  </div>`;
+}
+function genDues(){
+  const month=document.getElementById('gM').value;const data=getData();let count=0;
+  data.members.filter(m=>m.active).forEach(m=>{
+    if(!data.payments.find(p=>p.memberId===m.id&&p.month===month)){
+      data.payments.push({id:uid(),memberId:m.id,month,rentPaid:0,ebAmount:m.ebFee||0,ebPaid:0,amount:0,paidOn:'',status:'unpaid'});count++;
+    }
+  });
+  saveData(data);closeModal();renderAll();toast(`${count} records created for ${month}`);
+}
+
+// ── EXPENSES ──────────────────────────────────────────────────────────────────
+function renderExpenses(data){
+  const sel=document.getElementById('expMonthFilter');
+  const aM=allMonths(data);const cur=sel.value;
+  sel.innerHTML='<option value="">All Months</option>'+aM.map(m=>`<option ${m===cur?'selected':''}>${m}</option>`).join('');
+  const fM=sel.value;
+  const list=data.expenses.filter(e=>!fM||e.month===fM).sort((a,b)=>new Date('1 '+b.month)-new Date('1 '+a.month));
+  const con=document.getElementById('expenseList');const totBox=document.getElementById('expenseTotalBox');
+  if(!list.length){con.innerHTML='<div class="empty-state"><i class="ti ti-cash"></i>No expenses yet. Add your first!</div>';totBox.innerHTML='';return;}
+  con.innerHTML=list.map(e=>`<div class="expense-card">
+    <div style="flex:1">
+      <div class="expense-name">${e.name}</div>
+      <div class="expense-meta">${e.month} · ${e.category}${e.date?' · '+e.date:''}</div>
+    </div>
+    <div class="expense-amount">₹${e.amount.toLocaleString('en-IN')}</div>
+    <button class="btn-sm danger" onclick="delExpense('${e.id}')"><i class="ti ti-trash"></i></button>
+  </div>`).join('');
+  const tot=list.reduce((s,e)=>s+e.amount,0);
+  totBox.innerHTML=`<div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 18px;display:flex;justify-content:space-between;align-items:center;margin-top:4px">
+    <span style="font-weight:600">Total Expenses ${fM?'('+fM+')':'(All)'}</span>
+    <span style="font-size:20px;font-weight:800;color:var(--red)">₹${tot.toLocaleString('en-IN')}</span>
+  </div>`;
+}
+function openAddExpense(){
+  document.getElementById('modalContainer').innerHTML=`<div class="modal-overlay" onclick="if(event.target===this)closeModal()">
+    <div class="modal">
+      <div class="modal-title">Add Expense</div>
+      <div class="form-row"><label class="form-label">Expense Name *</label><input class="form-input" id="exN" placeholder="e.g. Electricity Bill, Plumber…"/></div>
+      <div class="form-row-2">
+        <div class="form-row"><label class="form-label">Category *</label>
+          <select class="form-input" id="exC">
+            <option>Electricity (Branch EB)</option><option>Water Bill</option><option>Maintenance / Repair</option>
+            <option>Groceries / Kitchen</option><option>Staff Salary</option><option>Rent / Lease</option>
+            <option>Internet / Cable</option><option>Cleaning</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-row"><label class="form-label">Amount (₹) *</label><input class="form-input" type="number" id="exA" placeholder="e.g. 3500"/></div>
+      </div>
+      <div class="form-row-2">
+        <div class="form-row"><label class="form-label">Month *</label><select class="form-input" id="exM">${monOpts()}</select></div>
+        <div class="form-row"><label class="form-label">Date</label><input class="form-input" type="date" id="exD" value="${new Date().toISOString().slice(0,10)}"/></div>
+      </div>
+      <div class="form-row"><label class="form-label">Notes</label><input class="form-input" id="exNt" placeholder="Optional…"/></div>
+      <div class="modal-footer">
+        <button class="btn-sm" onclick="closeModal()">Cancel</button>
+        <button class="btn-primary" onclick="saveExpense()">Add Expense</button>
+      </div>
+    </div>
+  </div>`;
+}
+function saveExpense(){
+  const name=document.getElementById('exN').value.trim();const category=document.getElementById('exC').value;
+  const amount=parseInt(document.getElementById('exA').value);const month=document.getElementById('exM').value;
+  const date=document.getElementById('exD').value;const notes=document.getElementById('exNt').value.trim();
+  if(!name||!amount||!month){alert('Fill required fields.');return;}
+  const data=getData();
+  data.expenses.push({id:uid(),name,category,amount,month,date:date?new Date(date).toLocaleDateString('en-IN'):'',notes});
+  saveData(data);closeModal();renderExpenses(getData());renderStats(getData());toast(`Expense ₹${amount.toLocaleString('en-IN')} added`);
+}
+function delExpense(id){
+  if(!confirm('Delete expense?'))return;
+  const data=getData();data.expenses=data.expenses.filter(e=>e.id!==id);
+  saveData(data);renderExpenses(getData());renderStats(getData());toast('Expense deleted');
+}
+
+// ── SUMMARY ───────────────────────────────────────────────────────────────────
+function populateSummaryMonths(){
+  const data=getData();const sel=document.getElementById('summaryMonth');const cur=sel.value;
+  const aM=allMonths(data);
+  sel.innerHTML='<option value="">Select month…</option>'+aM.map(m=>`<option ${m===cur?'selected':''}>${m}</option>`).join('');
+}
+function renderSummary(){
+  const sel=document.getElementById('summaryMonth');const mon=sel.value;
+  const con=document.getElementById('summaryContent');
+  if(!mon){con.innerHTML='<div class="empty-state"><i class="ti ti-chart-bar"></i>Select a month above.</div>';return;}
+  const data=getData();
+  const mp=data.payments.filter(p=>p.month===mon);
+  const active=data.members.filter(m=>m.active);
+  const rentCol=mp.reduce((s,p)=>s+(p.rentPaid||0),0);
+  const ebCol=mp.reduce((s,p)=>s+(p.ebPaid||0),0);
+  const totalCol=rentCol+ebCol;
+  const totalRentDue=active.reduce((s,m)=>s+m.fee,0);
+  const totalEBDue=mp.reduce((s,p)=>s+(p.ebAmount||0),0);
+  const pending=(totalRentDue+totalEBDue)-totalCol;
+  const expenses=data.expenses.filter(e=>e.month===mon);
+  const totalExp=expenses.reduce((s,e)=>s+e.amount,0);
+  const profit=totalCol-totalExp;
+  const paid=mp.filter(p=>p.status==='paid').length;
+  const partial=mp.filter(p=>p.status==='partial').length;
+  const unpaid=mp.filter(p=>p.status==='unpaid').length;
+  const bn=BRANCH_NAMES[currentBranch]||'Branch '+currentBranch;
+
+  con.innerHTML=`
+    <div class="profit-banner ${profit>=0?'pos':'neg'}">
+      <div>
+        <div style="font-size:12px;font-weight:700;color:var(--text2);margin-bottom:5px">NET PROFIT — ${mon} — ${bn}</div>
+        <div class="profit-big" style="color:${profit>=0?'var(--green)':'var(--red)'}">₹${profit.toLocaleString('en-IN')}</div>
+        <div style="font-size:12px;color:var(--text2);margin-top:4px">Collected ₹${totalCol.toLocaleString('en-IN')} − Expenses ₹${totalExp.toLocaleString('en-IN')}</div>
+      </div>
+    </div>
+    <div class="summary-grid">
+      <div class="summary-box">
+        <h3>💰 Income</h3>
+        <div class="sum-row"><span>Rent Collected</span><span style="color:var(--green);font-weight:600">₹${rentCol.toLocaleString('en-IN')}</span></div>
+        <div class="sum-row"><span>EB Bill Collected</span><span style="color:var(--blue);font-weight:600">₹${ebCol.toLocaleString('en-IN')}</span></div>
+        <div class="sum-row total"><span>Total Collected</span><span style="color:var(--green)">₹${totalCol.toLocaleString('en-IN')}</span></div>
+        <div class="sum-row" style="margin-top:6px"><span>Total Due</span><span>₹${(totalRentDue+totalEBDue).toLocaleString('en-IN')}</span></div>
+        <div class="sum-row"><span style="color:var(--red)">Pending</span><span style="color:var(--red);font-weight:600">₹${pending.toLocaleString('en-IN')}</span></div>
+      </div>
+      <div class="summary-box">
+        <h3>🧾 Expenses</h3>
+        ${expenses.length?expenses.map(e=>`<div class="sum-row"><span>${e.name} <span style="font-size:11px;color:var(--text3)">(${e.category})</span></span><span style="color:var(--red)">₹${e.amount.toLocaleString('en-IN')}</span></div>`).join(''):'<div style="color:var(--text3);font-size:13px;padding:8px 0">No expenses for this month.</div>'}
+        <div class="sum-row total"><span>Total Expenses</span><span style="color:var(--red)">₹${totalExp.toLocaleString('en-IN')}</span></div>
+      </div>
+      <div class="summary-box">
+        <h3>👩 Status</h3>
+        <div class="sum-row"><span>Total Members</span><span style="font-weight:600">${active.length}</span></div>
+        <div class="sum-row"><span>✅ Fully Paid</span><span style="color:var(--green);font-weight:700">${paid}</span></div>
+        <div class="sum-row"><span>🟡 Partial</span><span style="color:var(--amber);font-weight:700">${partial}</span></div>
+        <div class="sum-row"><span>🔴 Unpaid</span><span style="color:var(--red);font-weight:700">${unpaid}</span></div>
+      </div>
+    </div>
+    <div class="summary-box">
+      <h3>📋 Member-wise Details</h3>
+      <div class="table-wrap" style="border:none">
+        <table><thead><tr><th>Member</th><th>Room</th><th>Rent Due</th><th>Rent Paid</th><th>EB Due</th><th>EB Paid</th><th>Balance</th><th>Status</th></tr></thead>
+        <tbody>${active.map(m=>{
+          const p=mp.find(p=>p.memberId===m.id);
+          const rD=m.fee;const eD=p?(p.ebAmount||0):(m.ebFee||0);
+          const rP=p?(p.rentPaid||0):0;const eP=p?(p.ebPaid||0):0;
+          const bal=(rD+eD)-(rP+eP);const st=p?p.status:'unpaid';
+          return`<tr class="${st==='unpaid'?'overdue-row':''}">
+            <td><div class="name-cell"><div class="avatar">${initials(m.name)}</div>${m.name}</div></td>
+            <td>Room ${rName(data,m.roomId)}</td>
+            <td>₹${rD.toLocaleString('en-IN')}</td>
+            <td style="color:var(--green)">₹${rP.toLocaleString('en-IN')}</td>
+            <td>₹${eD.toLocaleString('en-IN')}</td>
+            <td style="color:var(--blue)">₹${eP.toLocaleString('en-IN')}</td>
+            <td style="font-weight:700;color:${bal>0?'var(--red)':'var(--green)'}">₹${bal.toLocaleString('en-IN')}</td>
+            <td><span class="badge ${st}">${st}</span></td>
+          </tr>`;
+        }).join('')}</tbody></table>
+      </div>
+    </div>`;
+}
+
+// ── PROFIT GRAPH ──────────────────────────────────────────────────────────────
+let chartInstance=null;
+function renderGraph(){
+  const data=getData();const canvas=document.getElementById('profitChart');if(!canvas)return;
+  const now=new Date();const labels=[];const rentData=[];const expData=[];const profitData=[];
+  for(let i=5;i>=0;i--){
+    const d=new Date(now.getFullYear(),now.getMonth()-i,1);
+    const mon=d.toLocaleString('default',{month:'short'})+' '+d.getFullYear();
+    const mp=data.payments.filter(p=>p.month===d.toLocaleString('default',{month:'long'})+' '+d.getFullYear());
+    const col=mp.reduce((s,p)=>s+(p.rentPaid||0)+(p.ebPaid||0),0);
+    const exp=data.expenses.filter(e=>e.month===d.toLocaleString('default',{month:'long'})+' '+d.getFullYear()).reduce((s,e)=>s+e.amount,0);
+    labels.push(mon);rentData.push(col);expData.push(exp);profitData.push(col-exp);
+  }
+  if(chartInstance)chartInstance.destroy();
+  const ctx=canvas.getContext('2d');
+  chartInstance=new Chart(ctx,{
+    type:'bar',
+    data:{
+      labels,
+      datasets:[
+        {label:'Total Collected (₹)',data:rentData,backgroundColor:'rgba(29,158,117,0.7)',borderColor:'#1D9E75',borderWidth:2,borderRadius:5},
+        {label:'Expenses (₹)',data:expData,backgroundColor:'rgba(163,45,45,0.6)',borderColor:'#A32D2D',borderWidth:2,borderRadius:5},
+        {label:'Net Profit (₹)',data:profitData,type:'line',borderColor:'#B4117A',backgroundColor:'rgba(180,17,122,0.1)',borderWidth:2.5,pointBackgroundColor:'#B4117A',pointRadius:5,fill:true,tension:0.3}
+      ]
+    },
+    options:{
+      responsive:true,maintainAspectRatio:true,
+      plugins:{legend:{position:'top',labels:{font:{size:12}}},tooltip:{callbacks:{label:ctx=>`${ctx.dataset.label}: ₹${ctx.raw.toLocaleString('en-IN')}`}}},
+      scales:{y:{ticks:{callback:v=>'₹'+v.toLocaleString('en-IN')},grid:{color:'#f0ece6'}},x:{grid:{display:false}}}
+    }
+  });
+}
+
+// ── EXPORT PDF ────────────────────────────────────────────────────────────────
+function exportPDF(){
+  const {jsPDF}=window.jspdf;const doc=new jsPDF({orientation:'landscape'});
+  const data=getData();const bn=BRANCH_NAMES[currentBranch]||'Branch '+currentBranch;
+  const today=new Date().toLocaleDateString('en-IN');
+  doc.setFontSize(16);doc.setTextColor(180,17,122);doc.text('Snehitha Women\'s PG — Full Data Backup',14,15);
+  doc.setFontSize(11);doc.setTextColor(100);doc.text(`${bn} | Generated: ${today}`,14,22);
+
+  // Members
+  doc.setFontSize(13);doc.setTextColor(30);doc.text('Members',14,32);
+  doc.autoTable({startY:35,head:[['Name','Phone','Room','Move-in','Rent/Mo','EB/Mo','Total/Mo']],
+    body:data.members.filter(m=>m.active).map(m=>[m.name,m.phone,'Room '+rName(data,m.roomId),m.moveIn,'₹'+m.fee.toLocaleString('en-IN'),'₹'+(m.ebFee||0).toLocaleString('en-IN'),'₹'+(m.fee+(m.ebFee||0)).toLocaleString('en-IN')]),
+    styles:{fontSize:9},headStyles:{fillColor:[180,17,122]},alternateRowStyles:{fillColor:[251,234,240]}});
+
+  // Payments
+  doc.addPage();doc.setFontSize(13);doc.setTextColor(30);doc.text('Payment Records',14,15);
+  doc.autoTable({startY:18,head:[['Member','Room','Month','Rent Paid','EB Paid','Total Paid','Balance','Status']],
+    body:data.payments.map(p=>{const m=mById(data,p.memberId);if(!m||!m.active)return null;
+      const tP=(p.rentPaid||0)+(p.ebPaid||0);const bal=(m.fee+(p.ebAmount||0))-tP;
+      return[m.name,'Room '+rName(data,m.roomId),p.month,'₹'+(p.rentPaid||0).toLocaleString('en-IN'),'₹'+(p.ebPaid||0).toLocaleString('en-IN'),'₹'+tP.toLocaleString('en-IN'),'₹'+bal.toLocaleString('en-IN'),p.status];
+    }).filter(Boolean),
+    styles:{fontSize:9},headStyles:{fillColor:[24,95,165]},alternateRowStyles:{fillColor:[234,241,251]},
+    didParseCell:(d)=>{if(d.section==='body'&&d.column.index===7){const v=d.cell.raw;d.cell.styles.textColor=v==='paid'?[15,110,86]:v==='partial'?[186,117,23]:[163,45,45];}}});
+
+  // Expenses
+  if(data.expenses.length){
+    doc.addPage();doc.setFontSize(13);doc.setTextColor(30);doc.text('Expenses',14,15);
+    doc.autoTable({startY:18,head:[['Name','Category','Month','Date','Amount','Notes']],
+      body:data.expenses.map(e=>[e.name,e.category,e.month,e.date||'','₹'+e.amount.toLocaleString('en-IN'),e.notes||'']),
+      styles:{fontSize:9},headStyles:{fillColor:[163,45,45]},alternateRowStyles:{fillColor:[252,235,235]}});
+  }
+
+  // Summary
+  doc.addPage();doc.setFontSize(13);doc.setTextColor(30);doc.text('Monthly Summary',14,15);
+  const aM=allMonths(data);
+  const sumRows=aM.map(mon=>{
+    const mp=data.payments.filter(p=>p.month===mon);
+    const col=mp.reduce((s,p)=>s+(p.rentPaid||0)+(p.ebPaid||0),0);
+    const exp=data.expenses.filter(e=>e.month===mon).reduce((s,e)=>s+e.amount,0);
+    return[mon,'₹'+mp.reduce((s,p)=>s+(p.rentPaid||0),0).toLocaleString('en-IN'),'₹'+mp.reduce((s,p)=>s+(p.ebPaid||0),0).toLocaleString('en-IN'),'₹'+col.toLocaleString('en-IN'),'₹'+exp.toLocaleString('en-IN'),'₹'+(col-exp).toLocaleString('en-IN')];
+  });
+  doc.autoTable({startY:18,head:[['Month','Rent Collected','EB Collected','Total Collected','Expenses','Net Profit']],
+    body:sumRows,styles:{fontSize:9},headStyles:{fillColor:[107,63,160]},alternateRowStyles:{fillColor:[240,234,248]}});
+
+  doc.save(`Snehitha_PG_${bn.replace(/ /g,'_')}_${today.replace(/\//g,'-')}.pdf`);
+  toast('PDF downloaded!');
+}
+
+function exportMonthPDF(){
+  const mon=document.getElementById('summaryMonth').value;
+  if(!mon){alert('Select a month first.');return;}
+  const {jsPDF}=window.jspdf;const doc=new jsPDF();
+  const data=getData();const bn=BRANCH_NAMES[currentBranch]||'Branch '+currentBranch;
+  const mp=data.payments.filter(p=>p.month===mon);
+  const active=data.members.filter(m=>m.active);
+  const rentCol=mp.reduce((s,p)=>s+(p.rentPaid||0),0);
+  const ebCol=mp.reduce((s,p)=>s+(p.ebPaid||0),0);
+  const totalCol=rentCol+ebCol;
+  const exps=data.expenses.filter(e=>e.month===mon);
+  const totalExp=exps.reduce((s,e)=>s+e.amount,0);
+  const profit=totalCol-totalExp;
+
+  doc.setFontSize(18);doc.setTextColor(180,17,122);doc.text('Snehitha Women\'s PG',14,18);
+  doc.setFontSize(12);doc.setTextColor(60);doc.text(`${bn} — Monthly Report: ${mon}`,14,26);
+  doc.setFontSize(10);doc.text(`Generated: ${new Date().toLocaleDateString('en-IN')}`,14,33);
+
+  doc.setFontSize(13);doc.setTextColor(30);doc.text('Financial Summary',14,44);
+  doc.autoTable({startY:47,head:[['Item','Amount']],
+    body:[['Rent Collected','₹'+rentCol.toLocaleString('en-IN')],['EB Bill Collected','₹'+ebCol.toLocaleString('en-IN')],['Total Collected','₹'+totalCol.toLocaleString('en-IN')],['Total Expenses','₹'+totalExp.toLocaleString('en-IN')],['Net Profit','₹'+profit.toLocaleString('en-IN')]],
+    styles:{fontSize:10},headStyles:{fillColor:[180,17,122]},
+    didParseCell:(d)=>{if(d.section==='body'&&d.row.index===4){d.cell.styles.fontStyle='bold';d.cell.styles.textColor=profit>=0?[15,110,86]:[163,45,45];}}});
+
+  const y1=doc.lastAutoTable.finalY+8;
+  doc.setFontSize(13);doc.text('Expenses',14,y1);
+  doc.autoTable({startY:y1+3,head:[['Expense','Category','Amount']],
+    body:exps.length?exps.map(e=>[e.name,e.category,'₹'+e.amount.toLocaleString('en-IN')]):[['No expenses recorded','','']],
+    styles:{fontSize:9},headStyles:{fillColor:[163,45,45]}});
+
+  const y2=doc.lastAutoTable.finalY+8;
+  doc.setFontSize(13);doc.text('Member-wise Payment',14,y2);
+  doc.autoTable({startY:y2+3,head:[['Member','Room','Rent Paid','EB Paid','Balance','Status']],
+    body:active.map(m=>{const p=mp.find(p=>p.memberId===m.id);
+      return[m.name,'Room '+rName(data,m.roomId),'₹'+(p?p.rentPaid||0:0).toLocaleString('en-IN'),'₹'+(p?p.ebPaid||0:0).toLocaleString('en-IN'),'₹'+((m.fee+(p?p.ebAmount||0:m.ebFee||0))-(p?(p.rentPaid||0)+(p.ebPaid||0):0)).toLocaleString('en-IN'),p?p.status:'unpaid'];
+    }),
+    styles:{fontSize:9},headStyles:{fillColor:[24,95,165]}});
+
+  doc.save(`Report_${bn.replace(/ /g,'_')}_${mon.replace(' ','_')}.pdf`);
+  toast('Monthly PDF downloaded!');
+}
+
+// ── EXPORT EXCEL ──────────────────────────────────────────────────────────────
+function exportExcel(){
+  const data=getData();const bn=BRANCH_NAMES[currentBranch]||'Branch '+currentBranch;
+  const wb=XLSX.utils.book_new();
+  const mRows=[['Name','Phone','Room','Move-in','Rent/Month','EB/Month','Total/Month','Notes']];
+  data.members.filter(m=>m.active).forEach(m=>mRows.push([m.name,m.phone,'Room '+rName(data,m.roomId),m.moveIn,m.fee,m.ebFee||0,m.fee+(m.ebFee||0),m.notes||'']));
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(mRows),'Members');
+  const pRows=[['Member','Room','Month','Rent Due','Rent Paid','EB Due','EB Paid','Total Paid','Balance','Paid On','Mode','Status']];
+  data.payments.forEach(p=>{const m=mById(data,p.memberId);if(!m||!m.active)return;
+    const tP=(p.rentPaid||0)+(p.ebPaid||0);const tD=m.fee+(p.ebAmount||0);
+    pRows.push([m.name,'Room '+rName(data,m.roomId),p.month,m.fee,p.rentPaid||0,p.ebAmount||0,p.ebPaid||0,tP,tD-tP,p.paidOn||'',p.mode||'',p.status]);
+  });
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(pRows),'Payments');
+  const eRows=[['Name','Category','Month','Date','Amount','Notes']];
+  data.expenses.forEach(e=>eRows.push([e.name,e.category,e.month,e.date||'',e.amount,e.notes||'']));
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(eRows),'Expenses');
+  const sRows=[['Month','Rent Collected','EB Collected','Total Collected','Total Expenses','Net Profit']];
+  allMonths(data).forEach(mon=>{
+    const mp=data.payments.filter(p=>p.month===mon);
+    const col=mp.reduce((s,p)=>s+(p.rentPaid||0)+(p.ebPaid||0),0);
+    const exp=data.expenses.filter(e=>e.month===mon).reduce((s,e)=>s+e.amount,0);
+    sRows.push([mon,mp.reduce((s,p)=>s+(p.rentPaid||0),0),mp.reduce((s,p)=>s+(p.ebPaid||0),0),col,exp,col-exp]);
+  });
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(sRows),'Monthly Summary');
+  const today=new Date().toLocaleDateString('en-IN').replace(/\//g,'-');
+  XLSX.writeFile(wb,`Snehitha_PG_${bn.replace(/ /g,'_')}_${today}.xlsx`);
+  toast('Excel exported!');
+}
+
+function exportSummaryExcel(){
+  const mon=document.getElementById('summaryMonth').value;
+  if(!mon){alert('Select a month first.');return;}
+  const data=getData();const bn=BRANCH_NAMES[currentBranch]||'Branch '+currentBranch;
+  const wb=XLSX.utils.book_new();
+  const mp=data.payments.filter(p=>p.month===mon);
+  const active=data.members.filter(m=>m.active);
+  const rentC=mp.reduce((s,p)=>s+(p.rentPaid||0),0);
+  const ebC=mp.reduce((s,p)=>s+(p.ebPaid||0),0);
+  const totalC=rentC+ebC;
+  const exps=data.expenses.filter(e=>e.month===mon);
+  const totalE=exps.reduce((s,e)=>s+e.amount,0);
+  const rows=[[`Monthly Report — ${bn} — ${mon}`],[],['INCOME'],['Rent Collected',rentC],['EB Collected',ebC],['Total Collected',totalC],[],['EXPENSES']];
+  exps.forEach(e=>rows.push([e.name+' ('+e.category+')',e.amount]));
+  rows.push(['Total Expenses',totalE],[],['NET PROFIT',totalC-totalE],[],['MEMBER-WISE'],['Member','Room','Rent Due','Rent Paid','EB Due','EB Paid','Balance','Status']);
+  active.forEach(m=>{const p=mp.find(p=>p.memberId===m.id);
+    const rP=p?(p.rentPaid||0):0;const eP=p?(p.ebPaid||0):0;const rD=m.fee;const eD=p?(p.ebAmount||0):(m.ebFee||0);
+    rows.push([m.name,'Room '+rName(data,m.roomId),rD,rP,eD,eP,(rD+eD)-(rP+eP),p?p.status:'unpaid']);
+  });
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(rows),'Report');
+  XLSX.writeFile(wb,`Report_${bn.replace(/ /g,'_')}_${mon.replace(' ','_')}.xlsx`);
+  toast('Excel report downloaded!');
+}
+
+// ── RENDER ALL ────────────────────────────────────────────────────────────────
+function renderAll(){
+  const data=getData();
+  renderStats(data);renderPending(data);
+  renderMembers(data,document.getElementById('memberSearch')?.value||'');
+  renderRooms(data);renderPayments(data,document.getElementById('paySearch')?.value||'');
+  renderExpenses(data);populateSummaryMonths();
+  const s=document.getElementById('summaryMonth');if(s&&s.value)renderSummary();
+}
+renderAll();
+</script>
+<!-- Chart.js for profit graph -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</body>
+</html>
